@@ -1,38 +1,271 @@
-.App {
-  text-align: center;
+/* Multi-Agent Scene Writer Console UI */
+:root {
+  /* Base measurements */
+  --border-width: 2px;
+  --panel-padding: 0.75rem;
+  --panel-gap: 0.5rem;
+  --primary-color: #ffd700;
+  --bg-color: #0c0c0c;
+  --accent-color: #00ff00;
+  --warning-color: #ff6b35;
+  --text-color: var(--primary-color);
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Main container layout with CSS Grid */
+.main-content {
+  display: grid;
+  grid-template-columns: 60% 40%;
+  width: 100%;
+  gap: 0;
+  position: relative;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Left column */
+.left-column {
   display: flex;
   flex-direction: column;
+  gap: var(--panel-gap);
+  padding-right: var(--panel-gap);
+}
+
+/* Right column */
+.right-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--panel-gap);
+  position: relative;
+}
+
+/* Unified panel style - locked border thickness */
+.panel, 
+.planet-info-group, 
+.transmission-container,
+.button-grid-container,
+.data-link-panel,
+.inv-cx57b-panel,
+.broadcast-towers-panel {
+  border: var(--border-width) solid var(--primary-color);
+  box-sizing: border-box;
+  padding: var(--panel-padding);
+}
+
+/* Container for planet info */
+.planet-info-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  flex-grow: 1;
+}
+
+/* Info panels */
+.info-panel {
+  margin-bottom: 0.25rem;
+  border: none;
+  padding: 0;
+}
+
+/* Info panel headers */
+.info-panel .panel-header {
+  border-bottom: none;
+  margin-bottom: 0.1rem;
+  text-transform: none;
+}
+
+/* Planet display container */
+.planet-display-container {
+  width: 45%;
+  align-self: center;
+  margin-top: 1rem;
+  margin-bottom: 0;
+}
+
+/* Planet SVG */
+.planet-display {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  aspect-ratio: 1/1;
+  position: relative;
+  margin-top: -8rem;
+}
+
+/* Transmission container - single border around both panels */
+.transmission-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-top: auto;
+}
+
+/* Panels inside transmission container - no borders */
+.transmission-panel {
+  padding: 0;
+  border: none;
+}
+
+/* Panel headers */
+.panel-header {
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.25rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--primary-color);
+}
+
+/* Right column panels for consistent sizing */
+.data-link-panel,
+.inv-cx57b-panel,
+.button-grid-container {
+  width: 100%;
+}
+
+/* Button grid container */
+.button-grid-container {
+  margin-bottom: 0;
+}
+
+/* Button grid layout */
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(3, auto);
+  grid-gap: 0.325rem;
+}
+
+/* Console buttons */
+.console-button {
+  aspect-ratio: 1/1;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  background-color: var(--bg-color);
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  padding: 0.3rem;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.75rem;
+  transition: all 0.2s;
+  text-transform: uppercase;
 }
 
-.App-link {
-  color: #61dafb;
+.console-button:hover {
+  background-color: rgba(255, 215, 0, 0.2);
+  box-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.console-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Add terminal cursor blink effect */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.console-container::after {
+  content: '▍';
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  animation: blink 1s step-end infinite;
+  color: var(--primary-color);
+}
+
+/* Diamond symbol for header */
+.console-logo {
+  font-size: 1rem;
+}
+
+/* Status indicators */
+.status-connected {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  background-color: var(--accent-color);
+  color: var(--bg-color);
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+
+.status-disconnected {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  background-color: var(--warning-color);
+  color: var(--bg-color);
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+
+/* Data values */
+.data-value {
+  background-color: var(--primary-color);
+  color: var(--bg-color);
+  padding: 0 0.25rem;
+  display: inline-block;
+  min-width: 15ch;
+  text-align: left;
+  font-weight: bold;
+}
+
+/* Loading states */
+.loading-bar {
+  height: 10px;
+  width: 100%;
+  background-color: rgba(255, 215, 0, 0.2);
+  margin: 0.5rem 0;
+  border: 1px solid var(--primary-color);
+}
+
+.loading-bar-progress {
+  height: 100%;
+  background-color: var(--primary-color);
+  width: 70%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* Input styling */
+input {
+  background-color: var(--bg-color);
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  padding: 0.5rem;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.9rem;
+}
+
+input:focus {
+  outline: none;
+  box-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+}
+
+/* Scrollable areas */
+.scrollable {
+  overflow-y: auto;
+  max-height: 200px;
+}
+
+.scrollable::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scrollable::-webkit-scrollbar-track {
+  background: var(--bg-color);
+  border: 1px solid var(--primary-color);
+}
+
+.scrollable::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+  border-radius: 0;
+}
+
+.scrollable::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 215, 0, 0.8);
 }
